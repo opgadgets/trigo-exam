@@ -1,0 +1,5 @@
+const V='tx-1',F=['./','index.html','style.css','config.js','core.js','bank.js','student.js','teacher.js','app.js','logo.webp','icon-192.png','manifest.json','vendor/pdf.min.js','vendor/pdf.worker.min.js','vendor/hs-bengali-400.woff2','vendor/hs-bengali-600.woff2','vendor/hs-latin-400.woff2','vendor/hs-latin-600.woff2','vendor/ab-bengali-700.woff2','vendor/ab-latin-700.woff2'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||u.pathname.startsWith('/rest/'))return;
+ e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))))});
