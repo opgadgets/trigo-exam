@@ -129,9 +129,6 @@ public class MainActivity extends Activity {
         }
     }
 
-        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (PackageManager.NameNotFoundException e) { return "1"; }
-    }
-
     private static void height(View v, int h) {
         if (v.getLayoutParams().height == h) return;
         v.getLayoutParams().height = h;
