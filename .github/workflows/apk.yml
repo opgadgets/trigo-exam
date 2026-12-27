@@ -34,12 +34,7 @@ jobs:
       - name: Signing key
         env:
           KEY: ${{ secrets.APK_SIGN_KEY }}
-        run: |
-          if [ -n "$KEY" ]; then
-            KEY=$(printf '%s' "$KEY" | tr -d ' \r\n'); PASS="${KEY%%:*}"; echo "::add-mask::$PASS"
-            printf '%s' "${KEY#*:}" | base64 -d > $RUNNER_TEMP/k.p12
-            { echo "SIGN_FILE=$RUNNER_TEMP/k.p12"; echo "SIGN_PASS=$PASS"; echo "SIGNED=1"; } >> $GITHUB_ENV
-          else echo "::warning::APK_SIGN_KEY secret নেই, তাই APK সাইন ছাড়া তৈরি হবে"; fi
+        run: python3 android/key.py
       - name: Build
         working-directory: android
         run: |
