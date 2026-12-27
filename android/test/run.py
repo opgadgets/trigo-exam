@@ -49,7 +49,7 @@ sh('cmd alarm set-timezone Asia/Dhaka'); shot('0-home'); launch()
 find('প্র্যাকটিস'); shot('1-home'); ok(True, 'অ্যাপ খোলে')
 
 # ---------- এই অ্যাপের নিজের পরীক্ষা ----------
-if any('ফ্রি প্র্যাকটিস' in n[0] and 'লগইন ছাড়াই' not in n[0] for n in nodes()) and any(nfc('প্র্যাকটিস শুরু করি') in n[0] for n in nodes()): tap('প্র্যাকটিস শুরু করি')
+if any(nfc('প্র্যাকটিস শুরু করি') in n[0] for n in nodes()): ok(any(nfc('আইডি') in n[0] for n in nodes()), 'সার্ভার সাড়া দেয়, লগইন পাতা আসে'); scroll_tap('প্র্যাকটিস শুরু করি')
 find('গতি'); tap(r'^৫টি প্রশ্ন'); find('১/৫'); shot('2-question')
 sh('input keyevent 4'); find('চালিয়ে যাই'); tap('চালিয়ে যাই'); find('১/৫'); ok(front(), 'পেছনের বাটনে প্র্যাকটিস হারায় না')
 for i in range(5): scroll_tap('পরের প্রশ্ন|ব্যাখ্যা দেখি')
